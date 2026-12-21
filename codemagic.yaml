@@ -8,7 +8,6 @@ workflows:
     scripts:
       - name: Build AAB
         script: |
-          cd XPI
           cp -r lib /tmp/lib_backup
           cp pubspec.yaml /tmp/pubspec_backup.yaml
           flutter create --platforms=android --org com.xpitv .
@@ -18,4 +17,4 @@ workflows:
           flutter pub get
           flutter build appbundle --release
     artifacts:
-      - XPI/build/**/outputs/**/*.aab
+      - build/**/outputs/**/*.aab
