@@ -1,0 +1,140 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(XpiApp());
+}
+
+class XpiApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: WorldChatRoom(),
+    );
+  }
+}
+
+class WorldChatRoom extends StatefulWidget {
+  @override
+  _WorldChatRoomState createState() => _WorldChatRoomState();
+}
+
+class _WorldChatRoomState extends State<WorldChatRoom> {
+  TextEditingController msgController = TextEditingController();
+  List<String> messages = [
+    "Ada from Lagos: Hello XPI World! 👑",
+    "Chiamaka: This app is luxury! ✨",
+    "Fatima from Abuja: Who is winning today?",
+    "Zainab: I love this chat room!",
+    "Amara: XPI to the world! 🌍",
+  ];
+
+  void sendMsg() {
+    if (msgController.text.isNotEmpty) {
+      setState(() {
+        messages.add("You: " + msgController.text);
+        msgController.clear();
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text("XPI - WORLD CHAT ROOM",
+                style: TextStyle(color: Colors.amber, fontWeight: FontWeight.bold, fontSize: 16)),
+            Text("🌍 12,394 active  •  DM Picture Chat",
+                style: TextStyle(color: Colors.white70, fontSize: 12)),
+          ],
+        ),
+        actions: [
+          Icon(Icons.videocam, color: Colors.amber),
+          SizedBox(width: 12),
+        ],
+      ),
+      body: Column(
+        children: [
+          // GOLD BANNER
+          Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(12),
+            color: Colors.amber,
+            child: Text(
+              "👑 STEP 1 - YOU ARE HERE - WORLD CHAT ROOM",
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+            ),
+          ),
+          // CHAT LIST
+          Expanded(
+            child: ListView.builder(
+              itemCount: messages.length,
+              itemBuilder: (context, index) {
+                return Container(
+                  margin: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[900],
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.amber.withOpacity(0.4)),
+                  ),
+                  child: Text(messages[index],
+                      style: TextStyle(color: Colors.white, fontSize: 15)),
+                );
+              },
+            ),
+          ),
+          // DM BUTTON
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12),
+            child: SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(backgroundColor: Colors.amber),
+                onPressed: () {},
+                child: Text("📩 DM PICTURE CHAT",
+                    style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+              ),
+            ),
+          ),
+          // INPUT BOX
+          Padding(
+            padding: EdgeInsets.all(12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: msgController,
+                    style: TextStyle(color: Colors.white),
+                    decoration: InputDecoration(
+                      hintText: "Type your message...",
+                      hintStyle: TextStyle(color: Colors.white54),
+                      filled: true,
+                      fillColor: Colors.grey[900],
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(20)),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 8),
+                CircleAvatar(
+                  backgroundColor: Colors.amber,
+                  child: IconButton(
+                    icon: Icon(Icons.send, color: Colors.black),
+                    onPressed: sendMsg,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
