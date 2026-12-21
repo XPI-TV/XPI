@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'contestant_live.dart';
+import 'private_chat.dart';
+import 'admin_panel.dart';
 
 void main() => runApp(const XPIApp());
 
@@ -10,50 +13,43 @@ class XPIApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'XPI',
       theme: ThemeData.dark(),
-      home: const WorldChatRoom(),
+      home: const HomePage(),
     );
   }
 }
 
-class WorldChatRoom extends StatefulWidget {
-  const WorldChatRoom({super.key});
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
   @override
-  State<WorldChatRoom> createState() => _WorldChatRoomState();
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _WorldChatRoomState extends State<WorldChatRoom> {
-  final List<String> messages = ['Welcome to XPI World Chat Room 🌍'];
-  final controller = TextEditingController();
-
-  void send() {
-    if (controller.text.trim().isEmpty) return;
-    setState(() => messages.add(controller.text.trim()));
-    controller.clear();
-  }
+class _HomePageState extends State<HomePage> {
+  int index = 0;
+  final pages = const [
+    WorldChatRoom(),
+    ContestantLivePage(),
+    PrivateChatPage(),
+    AdminPanelPage(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('🌍 World Chat Room')),
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView.builder(
-              itemCount: messages.length,
-              itemBuilder: (_, i) => ListTile(title: Text(messages[i])),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Row(
-              children: [
-                Expanded(child: TextField(controller: controller, decoration: const InputDecoration(hintText: 'Type message...'))),
-                IconButton(onPressed: send, icon: const Icon(Icons.send)),
-              ],
-            ),
-          ),
+      body: pages[index],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: index,
+        onDestinationSelected: (i) => setState(() => index = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.public), label: 'Chat'),
+          NavigationDestination(icon: Icon(Icons.live_tv), label: 'Live'),
+          NavigationDestination(icon: Icon(Icons.lock), label: 'Private'),
+          NavigationDestination(icon: Icon(Icons.admin_panel_settings), label: 'Admin'),
         ],
       ),
     );
   }
 }
+
+class WorldChatRoom extends StatefulWidget {
+  const World
