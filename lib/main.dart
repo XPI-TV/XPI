@@ -51,7 +51,7 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-class WorldChatRoom extends StatelessWidget {
+class WorldChatRoom extends StatelessWidget }
     const WorldChatRoom({super.key});
 
   @override
