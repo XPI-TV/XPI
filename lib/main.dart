@@ -52,4 +52,12 @@ class _HomePageState extends State<HomePage> {
 }
 
 class WorldChatRoom extends StatefulWidget {
-  const World
+    const WorldChatRoom({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(child: Text('World Chat')),
+    );
+  }
+}
