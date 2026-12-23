@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XPI GOLD</title>
+<style>
+body{margin:0;background:#050505;color:#fff;font-family:Arial}
+header{padding:16px;text-align:center;color:gold;font-size:28px;font-weight:bold}
+.card{background:#151515;margin:12px;padding:16px;border-radius:16px;border:1px solid #6b5200}
+button{background:linear-gradient(gold,#b8860b);border:0;padding:12px 18px;border-radius:12px;font-weight:bold}
+input{width:75%;padding:12px;border-radius:12px;border:0}
+#chat{height:300px;overflow:auto}
+.msg{background:#222;margin:8px 0;padding:10px;border-radius:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px;color:gold}
+</style></head><body>
+<header>👑 XPI GOLD<br><small>18+ Only</small></header>
+
+<div class="card"><b>👑 VIP ₦1,000/month</b><br>Private Chat included
+<br><br><button onclick="alert('VIP payment coming Step 3')">Join VIP</button></div>
+
+<div class="card"><b>🔒 Private Chat ₦500/month</b>
+<button onclick="alert('Payment coming Step 3')">Unlock</button></div>
+
+<div class="card"><h3>🌍 World Chat - Free</h3>
+<div id="chat"><div class="msg">System: Welcome to XPI GOLD</div></div>
+<input id="text" placeholder="Type message...">
+<button onclick="send()">Send</button></div>
+
+<div class="card">📹 Live Video &nbsp; 🎁 Gift &nbsp; ❤️ Love<br><br>
+👛 Wallet: ₦0 &nbsp; | &nbsp; 📱 Phone: Private</div>
+
+<nav><span>🌍 World</span><span>🔴 Live</span><span>🔒 Private</span><span>👤 Profile</span></nav>
+
+<script>
+function send(){
+ let t=document.getElementById('text');
+ if(!t.value)return;
+ document.getElementById('chat').innerHTML+=`<div class="msg"><b>You:</b> ${t.value}</div>`;
+ t.value='';
+}
+</script></body></html>
