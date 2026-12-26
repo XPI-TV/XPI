@@ -19,3 +19,32 @@ workflows:
     artifacts:
       - build/**/outputs/**/*.aab
       - build/**/outputs/**/*.apk
+workflows:
+  xpi-android:
+    name: XPI Android
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: latest
+      java: 17
+    scripts:
+      - name: Install Capacitor
+        script: |
+          npm init -y
+          npm install @capacitor/core @capacitor/android
+          npm install -D @capacitor/cli
+      - name: Prepare web files
+        script: |
+          mkdir -p www
+          cp index.html www/
+      - name: Create Android folder
+        script: |
+          npx cap init XPI com.xpitv.xpi --web-dir=www
+          npx cap add android
+          npx cap sync android
+      - name: Build APK
+        script: |
+          cd android
+          ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/**/*.apk
