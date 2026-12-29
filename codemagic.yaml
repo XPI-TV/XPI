@@ -1,4 +1,4 @@
-workflows:
+old-workflows:
   android-release:
     name: Android Release
     max_build_duration: 60
@@ -19,7 +19,7 @@ workflows:
     artifacts:
       - build/**/outputs/**/*.aab
       - build/**/outputs/**/*.apk
-old-workflows:
+workflows:
   xpi-android:
     name: XPI Android
     instance_type: mac_mini_m2
