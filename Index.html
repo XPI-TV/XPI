@@ -1,39 +1,112 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XPI GOLD</title>
+<title>XPI</title>
 <style>
-body{margin:0;background:#050505;color:#fff;font-family:Arial}
-header{padding:16px;text-align:center;color:gold;font-size:28px;font-weight:bold}
-.card{background:#151515;margin:12px;padding:16px;border-radius:16px;border:1px solid #6b5200}
-button{background:linear-gradient(gold,#b8860b);border:0;padding:12px 18px;border-radius:12px;font-weight:bold}
-input{width:75%;padding:12px;border-radius:12px;border:0}
-#chat{height:300px;overflow:auto}
-.msg{background:#222;margin:8px 0;padding:10px;border-radius:12px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px;color:gold}
+*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#000;color:#fff;padding-bottom:75px}
+.top{padding:16px;text-align:center;border-bottom:1px solid #d4af37;position:sticky;top:0;background:#000;z-index:5}
+.logo{color:#d4af37;font-size:34px;font-weight:bold}.sub{color:#ccc;font-size:13px}
+.page{display:none;padding:15px}.page.on{display:block}
+.card{background:linear-gradient(145deg,#1a1a1a,#050505);border:1px solid #d4af37;border-radius:22px;padding:18px;margin:14px 0}
+.gold{color:#d4af37}.btn{width:100%;padding:16px;background:#d4af37;border:0;border-radius:25px;font-size:17px;font-weight:bold;margin:8px 0}
+.dark{background:#222;color:#fff;border:1px solid #d4af37}
+input{width:100%;padding:15px;margin:7px 0;border-radius:25px;border:1px solid #d4af37;background:#111;color:#fff}
+.msg{background:#151515;border-left:3px solid #d4af37;padding:12px;border-radius:14px;margin:10px 0}
+.live{height:330px;border-radius:22px;background:radial-gradient(circle at 50% 35%,#6b5518,#111 65%);display:flex;align-items:center;justify-content:center;font-size:95px;position:relative}
+.badge{position:absolute;top:14px;left:14px;background:red;padding:7px 13px;border-radius:20px;font-size:14px;font-weight:bold}
+.views{position:absolute;top:14px;right:14px;background:#000a;padding:7px 12px;border-radius:20px;font-size:14px}
+.row{display:flex;gap:10px}.row button{flex:1}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid #d4af37;display:flex;z-index:9}
+.nav button{flex:1;background:none;border:0;color:#fff;padding:13px 2px;font-size:13px}
+.rank{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #333}
+#gate{position:fixed;inset:0;background:#000;z-index:99;padding:35px 22px;text-align:center;overflow:auto}
 </style></head><body>
-<header>👑 XPI GOLD<br><small>18+ Only</small></header>
 
-<div class="card"><b>👑 VIP ₦1,000/month</b><br>Private Chat included
-<br><br><button onclick="alert('VIP payment coming Step 3')">Join VIP</button></div>
+<div id="gate">
+<div class="logo">👑 XPI</div><p class="sub">World Chat • Live Competition • Private</p>
+<h2>🔞 18+ Only</h2>
+<input id="name" placeholder="Your name">
+<input id="phone" placeholder="Phone or Email (private)">
+<input id="pass" type="password" placeholder="Password">
+<button class="btn" onclick="enter()">I Am 18+ • Sign Up & Enter</button>
+<p id="err" style="color:#f66"></p>
+</div>
 
-<div class="card"><b>🔒 Private Chat ₦500/month</b>
-<button onclick="alert('Payment coming Step 3')">Unlock</button></div>
+<div class="top"><div class="logo">👑 XPI</div><div class="sub">🌍 Lagos • Dubai • Tokyo • Madrid • New York &nbsp; 💎 ₦500/month</div></div>
 
-<div class="card"><h3>🌍 World Chat - Free</h3>
-<div id="chat"><div class="msg">System: Welcome to XPI GOLD</div></div>
-<input id="text" placeholder="Type message...">
-<button onclick="send()">Send</button></div>
+<div id="world" class="page on">
+<h2>🌍 Step 1: World Chat Room</h2><p class="gold">Free traffic • Everybody fit chat</p>
+<div id="chat">
+<div class="msg"><b class="gold">Sara M. 🇳🇬</b><br>Hello world 👋 I dey live for competition soon 🔴</div>
+<div class="msg"><b class="gold">King 🇬🇧</b><br>Who go win 1,000,000 prize today? 🏆</div>
+<div class="msg"><b class="gold">Aisha 🇦🇪</b><br>Vote for me ❤️🎁</div>
+</div>
+<input id="txt" placeholder="Type message to world...">
+<button class="btn" onclick="send()">Send to World 🌍</button>
+</div>
 
-<div class="card">📹 Live Video &nbsp; 🎁 Gift &nbsp; ❤️ Love<br><br>
-👛 Wallet: ₦0 &nbsp; | &nbsp; 📱 Phone: Private</div>
+<div id="live" class="page">
+<h2>🔴 Live Competition</h2><p class="gold">Public live video • Gift, Love, Vote</p>
+<div class="live">👩🏽<span class="badge">🔴 LIVE</span><span class="views">👁 12,480</span></div>
+<h3>Sara M. 🇳🇬 <span class="gold">❤️ <span id="hearts">8,420</span></span></h3>
+<div class="row">
+<button class="btn" onclick="gift()">🎁 Gift</button>
+<button class="btn" onclick="love()">❤️ Love</button>
+<button class="btn" onclick="vote()">🗳️ Vote</button>
+</div>
+<div class="card"><h3 class="gold">🏆 Competition Prize</h3>
+<div class="rank"><span>🥇 1st Sara M.</span><b>1,000,000</b></div>
+<div class="rank"><span>🥈 2nd Aisha</span><b>700,000</b></div>
+<div class="rank"><span>🥉 3rd Zara</span><b>500,000</b></div></div>
+</div>
 
-<nav><span>🌍 World</span><span>🔴 Live</span><span>🔒 Private</span><span>👤 Profile</span></nav>
+<div id="priv" class="page">
+<h2>🔒 Private</h2><p class="gold">Live video call + private message</p>
+<div class="live">🔒<span class="badge">PRIVATE</span></div>
+<div class="card"><h3>Sara M. 🇳🇬</h3>
+<p>💬 Private Chat: <b class="gold">₦500/month</b></p>
+<p>📹 Private Video Call: pay per minute</p>
+<p style="color:#ccc">Girl 60% • XPI Owner 40%</p>
+<button class="btn" onclick="alert('Payment page coming next boss 👑')">Unlock Private ₦500</button>
+<button class="btn dark" onclick="alert('Unlock private first')">📹 Start Video Call</button>
+<button class="btn dark" onclick="alert('Unlock private first')">💬 Send Private Message</button></div>
+</div>
+
+<div id="profile" class="page">
+<h2>👤 Profile</h2>
+<div class="card"><h3 id="pname" class="gold">Boss 👑</h3><p>🔞 18+ Verified</p><p>📱 Phone number: Private 🔒</p></div>
+<div class="card"><h3 class="gold">💰 Wallet</h3><p>Balance: ₦0</p>
+<p>Private Chat ₦500/month: 100% owner</p>
+<p>Call/Gift/Love/Vote: 40% owner, 60% girl</p>
+<p>Withdrawal fee: 10%</p>
+<button class="btn" onclick="alert('Add money coming next')">Add Money</button></div>
+</div>
+
+<div class="nav">
+<button onclick="show('world')">🌍<br>World</button>
+<button onclick="show('live')">🔴<br>Live</button>
+<button onclick="show('priv')">🔒<br>Private</button>
+<button onclick="show('profile')">👤<br>Profile</button>
+</div>
 
 <script>
-function send(){
- let t=document.getElementById('text');
- if(!t.value)return;
- document.getElementById('chat').innerHTML+=`<div class="msg"><b>You:</b> ${t.value}</div>`;
- t.value='';
+function enter(){
+ if(!name.value||!phone.value||!pass.value){err.textContent='Boss fill all boxes first';return}
+ localStorage.setItem('xpiUser',name.value);
+ pname.textContent=name.value+' 👑';
+ gate.style.display='none';
 }
-</script></body></html>
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+ document.getElementById(id).classList.add('on');window.scrollTo(0,0);
+}
+function send(){
+ if(!txt.value)return;
+ chat.innerHTML+='<div class="msg"><b class="gold">You 👑</b><br>'+txt.value+'</div>';
+ txt.value='';window.scrollTo(0,document.body.scrollHeight);
+}
+let h=8420;
+function love(){h++;hearts.textContent=h.toLocaleString()}
+function gift(){alert('🎁 Gift sent! 60% girl, 40% owner')}
+function vote(){alert('🗳️ Vote counted! 60% girl, 40% owner')}
+</script>
+</body></html>
