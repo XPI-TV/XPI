@@ -19,7 +19,7 @@ workflows:
     artifacts:
       - build/**/outputs/**/*.aab
       - build/**/outputs/**/*.apk
-workflows:
+old-workflows:
   xpi-android:
     name: XPI Android
     instance_type: mac_mini_m2
