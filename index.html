@@ -47,3 +47,46 @@ nav button{flex:1;background:none;color:#fff;border-radius:0;font-size:12px}
 <button onclick="show('world')">🌍<br>World</button>
 <button onclick="show('contacts')">👥<br>Contacts</button>
 <button onclick="show('profile')">👤<br>Profile</button></nav></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,collection,addDoc,query,orderBy,limit,onSnapshot,serverTimestamp,arrayUnion,updateDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBCfEpEWwQFaanqr43Qo31_Giu439AHM9k",authDomain:"xpi-live.firebaseapp.com",projectId:"xpi-live",storageBucket:"xpi-live.firebasestorage.app",messagingSenderId:"648505314591",appId:"1:648505314591:web:3c26d6882dfc562f2b342a"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let me=null,myName="",myPhoto="",myCountry="",chatId=null,unsubP=null,photoData="";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avatar=u=>u.photo||"https://i.pravatar.cc/100?u="+u.uid;
+window.show=id=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active")};
+$("photo").onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ const img=new Image();img.onload=()=>{
+  const c=document.createElement("canvas");c.width=c.height=200;
+  c.getContext("2d").drawImage(img,0,0,200,200);
+  photoData=c.toDataURL("image/jpeg",.7);$("preview").src=photoData;
+ };img.src=URL.createObjectURL(file);
+};
+window.register=async()=>{try{
+ const r=await createUserWithEmailAndPassword(auth,$("email").value,$("password").value);
+ await setDoc(doc(db,"users",r.user.uid),{uid:r.user.uid,username:$("username").value||"User",country:$("country").value||"",photo:photoData,email:$("email").value,createdAt:serverTimestamp()});
+}catch(e){$("authMsg").textContent=e.message}};
+window.login=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value,$("password").value)}catch(e){$("authMsg").textContent=e.message}};
+window.logout=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ me=user;$("auth").style.display=user?"none":"block";$("app").style.display=user?"block":"none";
+ if(!user)return;
+ const s=await getDoc(doc(db,"users",user.uid));
+ const u=s.exists()?s.data():{username:user.email,photo:"",country:""};
+ myName=u.username;myPhoto=avatar({...u,uid:user.uid});myCountry=u.country||"";
+ $("profileInfo").innerHTML=`<div class="person"><img src="${myPhoto}"><div><b class="name">${esc(myName)}</b><br>${esc(myCountry)}<br>${esc(user.email)}</div></div>`;
+ loadWorld();loadUsers();
+});
+function loadWorld(){
+ const q=query(collection(db,"worldMessages"),orderBy("createdAt","asc"),limit(100));
+ onSnapshot(q,s=>{let h="";s.forEach(d=>{const m=d.data();
+  h+=`<div class="msg"><img src="${m.photo||avatar(m)}"><div class="bubble"><span class="name">${esc(m.username)} ${esc(m.country||"")}</span><br>${esc(m.text)}</div></div>`});
+  $("worldBox").innerHTML=h;$("worldBox").scrollTop=999999;
+ },e=>alert(e.message));
+}
+window.sendWorld=async()=>{const text=$("worldText").value.trim();if(!text)return;$("worldText").value="";
+ try{await addDoc(collection(db,"worldMessages"),{uid:me.uid,username:myName,country:myCountry,photo:myPhoto,text,createdAt:serverTimestamp()})}catch(e){alert(e.message)}};
