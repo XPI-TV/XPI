@@ -1,112 +1,75 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XPI</title>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XPI LIVE</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}body{margin:0;background:#000;color:#fff;padding-bottom:75px}
-.top{padding:16px;text-align:center;border-bottom:1px solid #d4af37;position:sticky;top:0;background:#000;z-index:5}
-.logo{color:#d4af37;font-size:34px;font-weight:bold}.sub{color:#ccc;font-size:13px}
-.page{display:none;padding:15px}.page.on{display:block}
-.card{background:linear-gradient(145deg,#1a1a1a,#050505);border:1px solid #d4af37;border-radius:22px;padding:18px;margin:14px 0}
-.gold{color:#d4af37}.btn{width:100%;padding:16px;background:#d4af37;border:0;border-radius:25px;font-size:17px;font-weight:bold;margin:8px 0}
-.dark{background:#222;color:#fff;border:1px solid #d4af37}
-input{width:100%;padding:15px;margin:7px 0;border-radius:25px;border:1px solid #d4af37;background:#111;color:#fff}
-.msg{background:#151515;border-left:3px solid #d4af37;padding:12px;border-radius:14px;margin:10px 0}
-.live{height:330px;border-radius:22px;background:radial-gradient(circle at 50% 35%,#6b5518,#111 65%);display:flex;align-items:center;justify-content:center;font-size:95px;position:relative}
-.badge{position:absolute;top:14px;left:14px;background:red;padding:7px 13px;border-radius:20px;font-size:14px;font-weight:bold}
-.views{position:absolute;top:14px;right:14px;background:#000a;padding:7px 12px;border-radius:20px;font-size:14px}
-.row{display:flex;gap:10px}.row button{flex:1}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0a0a0a;border-top:1px solid #d4af37;display:flex;z-index:9}
-.nav button{flex:1;background:none;border:0;color:#fff;padding:13px 2px;font-size:13px}
-.rank{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #333}
-#gate{position:fixed;inset:0;background:#000;z-index:99;padding:35px 22px;text-align:center;overflow:auto}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#070707;color:#fff}
+header{padding:18px;text-align:center;color:#FFD700;font-size:28px;font-weight:900;letter-spacing:3px}
+.card{max-width:480px;margin:15px auto;background:#151515;border:1px solid #FFD70055;border-radius:18px;padding:20px}
+input{width:100%;padding:14px;margin:7px 0;border-radius:10px;border:1px solid #444;background:#222;color:#fff}
+button{width:100%;padding:14px;margin:7px 0;border:0;border-radius:10px;background:#FFD700;color:#000;font-weight:900}
+#app{display:none}#msgs{height:52vh;overflow:auto;background:#0d0d0d;border-radius:12px;padding:10px}
+.msg{background:#242424;padding:10px;margin:8px 0;border-radius:10px}.msg b{color:#FFD700}
+#err{color:#ff7777}
 </style></head><body>
+<header>👑 XPI LIVE</header>
 
-<div id="gate">
-<div class="logo">👑 XPI</div><p class="sub">World Chat • Live Competition • Private</p>
-<h2>🔞 18+ Only</h2>
+<div class="card" id="gate">
+<h2>Welcome</h2>
 <input id="name" placeholder="Your name">
-<input id="phone" placeholder="Phone or Email (private)">
-<input id="pass" type="password" placeholder="Password">
-<button class="btn" onclick="enter()">I Am 18+ • Sign Up & Enter</button>
-<p id="err" style="color:#f66"></p>
+<input id="email" type="email" placeholder="Email">
+<input id="pass" type="password" placeholder="Password (6+ characters)">
+<button onclick="register()">Create Account</button>
+<button onclick="login()">Login</button>
+<p id="err"></p>
 </div>
 
-<div class="top"><div class="logo">👑 XPI</div><div class="sub">🌍 Lagos • Dubai • Tokyo • Madrid • New York &nbsp; 💎 ₦500/month</div></div>
-
-<div id="world" class="page on">
-<h2>🌍 Step 1: World Chat Room</h2><p class="gold">Free traffic • Everybody fit chat</p>
-<div id="chat">
-<div class="msg"><b class="gold">Sara M. 🇳🇬</b><br>Hello world 👋 I dey live for competition soon 🔴</div>
-<div class="msg"><b class="gold">King 🇬🇧</b><br>Who go win 1,000,000 prize today? 🏆</div>
-<div class="msg"><b class="gold">Aisha 🇦🇪</b><br>Vote for me ❤️🎁</div>
-</div>
-<input id="txt" placeholder="Type message to world...">
-<button class="btn" onclick="send()">Send to World 🌍</button>
+<div class="card" id="app">
+<h3 id="who"></h3>
+<div id="msgs"></div>
+<input id="txt" placeholder="Type message...">
+<button onclick="sendMsg()">Send ❤️</button>
+<button onclick="logout()">Logout</button>
 </div>
 
-<div id="live" class="page">
-<h2>🔴 Live Competition</h2><p class="gold">Public live video • Gift, Love, Vote</p>
-<div class="live">👩🏽<span class="badge">🔴 LIVE</span><span class="views">👁 12,480</span></div>
-<h3>Sara M. 🇳🇬 <span class="gold">❤️ <span id="hearts">8,420</span></span></h3>
-<div class="row">
-<button class="btn" onclick="gift()">🎁 Gift</button>
-<button class="btn" onclick="love()">❤️ Love</button>
-<button class="btn" onclick="vote()">🗳️ Vote</button>
-</div>
-<div class="card"><h3 class="gold">🏆 Competition Prize</h3>
-<div class="rank"><span>🥇 1st Sara M.</span><b>1,000,000</b></div>
-<div class="rank"><span>🥈 2nd Aisha</span><b>700,000</b></div>
-<div class="rank"><span>🥉 3rd Zara</span><b>500,000</b></div></div>
-</div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,addDoc,query,orderBy,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-<div id="priv" class="page">
-<h2>🔒 Private</h2><p class="gold">Live video call + private message</p>
-<div class="live">🔒<span class="badge">PRIVATE</span></div>
-<div class="card"><h3>Sara M. 🇳🇬</h3>
-<p>💬 Private Chat: <b class="gold">₦500/month</b></p>
-<p>📹 Private Video Call: pay per minute</p>
-<p style="color:#ccc">Girl 60% • XPI Owner 40%</p>
-<button class="btn" onclick="alert('Payment page coming next boss 👑')">Unlock Private ₦500</button>
-<button class="btn dark" onclick="alert('Unlock private first')">📹 Start Video Call</button>
-<button class="btn dark" onclick="alert('Unlock private first')">💬 Send Private Message</button></div>
-</div>
+const firebaseConfig={apiKey:"AIzaSyBCfEpEWwQFaanqr43Qo31_Giu439AHM9k",authDomain:"xpi-live.firebaseapp.com",projectId:"xpi-live",storageBucket:"xpi-live.firebasestorage.app",messagingSenderId:"648505314591",appId:"1:648505314591:web:3c26d6882dfc562f2b342a"};
 
-<div id="profile" class="page">
-<h2>👤 Profile</h2>
-<div class="card"><h3 id="pname" class="gold">Boss 👑</h3><p>🔞 18+ Verified</p><p>📱 Phone number: Private 🔒</p></div>
-<div class="card"><h3 class="gold">💰 Wallet</h3><p>Balance: ₦0</p>
-<p>Private Chat ₦500/month: 100% owner</p>
-<p>Call/Gift/Love/Vote: 40% owner, 60% girl</p>
-<p>Withdrawal fee: 10%</p>
-<button class="btn" onclick="alert('Add money coming next')">Add Money</button></div>
-</div>
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const clean=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-<div class="nav">
-<button onclick="show('world')">🌍<br>World</button>
-<button onclick="show('live')">🔴<br>Live</button>
-<button onclick="show('priv')">🔒<br>Private</button>
-<button onclick="show('profile')">👤<br>Profile</button>
-</div>
+window.register=async()=>{try{
+let u=await createUserWithEmailAndPassword(auth,$("email").value,$("pass").value);
+await updateProfile(u.user,{displayName:$("name").value||"XPI User"});
+}catch(e){$("err").textContent=e.message}};
 
-<script>
-function enter(){
- if(!name.value||!phone.value||!pass.value){err.textContent='Boss fill all boxes first';return}
- localStorage.setItem('xpiUser',name.value);
- pname.textContent=name.value+' 👑';
- gate.style.display='none';
+window.login=async()=>{try{
+await signInWithEmailAndPassword(auth,$("email").value,$("pass").value);
+}catch(e){$("err").textContent=e.message}};
+
+window.logout=()=>signOut(auth);
+
+window.sendMsg=async()=>{
+if(!$("txt").value.trim())return;
+await addDoc(collection(db,"messages"),{name:auth.currentUser.displayName||auth.currentUser.email,text:$("txt").value,createdAt:serverTimestamp()});
+$("txt").value="";
+};
+
+onAuthStateChanged(auth,user=>{
+$("gate").style.display=user?"none":"block";
+$("app").style.display=user?"block":"none";
+if(user){
+$("who").textContent="👑 "+(user.displayName||user.email);
+onSnapshot(query(collection(db,"messages"),orderBy("createdAt")),s=>{
+$("msgs").innerHTML="";
+s.forEach(d=>{let m=d.data();$("msgs").innerHTML+=`<div class="msg"><b>${clean(m.name||"User")}</b><br>${clean(m.text||"")}</div>`});
+$("msgs").scrollTop=$("msgs").scrollHeight;
+});
 }
-function show(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
- document.getElementById(id).classList.add('on');window.scrollTo(0,0);
-}
-function send(){
- if(!txt.value)return;
- chat.innerHTML+='<div class="msg"><b class="gold">You 👑</b><br>'+txt.value+'</div>';
- txt.value='';window.scrollTo(0,document.body.scrollHeight);
-}
-let h=8420;
-function love(){h++;hearts.textContent=h.toLocaleString()}
-function gift(){alert('🎁 Gift sent! 60% girl, 40% owner')}
-function vote(){alert('🗳️ Vote counted! 60% girl, 40% owner')}
-</script>
-</body></html>
+});
+</script></body></html>
