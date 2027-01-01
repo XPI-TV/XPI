@@ -90,3 +90,46 @@ function loadWorld(){
 }
 window.sendWorld=async()=>{const text=$("worldText").value.trim();if(!text)return;$("worldText").value="";
  try{await addDoc(collection(db,"worldMessages"),{uid:me.uid,username:myName,country:myCountry,photo:myPhoto,text,createdAt:serverTimestamp()})}catch(e){alert(e.message)}};
+function loadUsers(){
+ onSnapshot(collection(db,"users"),s=>{
+  let users=[];s.forEach(d=>users.push(d.data()));
+  users=users.slice(0,20);
+  const make=(el,filter)=>{
+   el.innerHTML="";
+   users.filter(filter).forEach(u=>{
+    const div=document.createElement("div");div.className="person";
+    div.innerHTML=`<img src="${avatar(u)}"><div><b class="name">${esc(u.username)} ${u.uid===me.uid?"(You)":""}</b><br><small>${esc(u.country||"Tap to DM")}</small></div>`;
+    div.onclick=()=>{if(u.uid!==me.uid)openPrivate(u)};
+    el.appendChild(div);
+   });
+  };
+  make($("userList"),()=>true);
+  make($("dmList"),u=>u.uid!==me.uid);
+ },e=>alert(e.message));
+}
+async function openPrivate(u){
+ chatId=[me.uid,u.uid].sort().join("_");
+ $("privateTitle").innerHTML=`<img src="${avatar(u)}" style="width:45px;height:45px;border-radius:50%;vertical-align:middle;border:2px solid gold"> ${esc(u.username)}`;
+ show("private");
+ const ref=doc(db,"privateChats",chatId);
+ try{
+  const s=await getDoc(ref);
+  if(!s.exists())await setDoc(ref,{participants:[me.uid,u.uid],messages:[],createdAt:serverTimestamp()});
+ }catch(e){alert(e.message)}
+ if(unsubP)unsubP();
+ unsubP=onSnapshot(ref,s=>{
+  const msgs=s.exists()?(s.data().messages||[]):[];
+  $("privateBox").innerHTML=msgs.map(m=>`<div class="msg"><img src="${m.photo||avatar(m)}"><div class="bubble"><span class="name">${esc(m.username)}</span><br>${esc(m.text)}</div></div>`).join("");
+  $("privateBox").scrollTop=999999;
+ },e=>alert(e.message));
+}
+window.sendPrivate=async()=>{
+ const text=$("privateText").value.trim();
+ if(!text)return;
+ if(!chatId)return alert("Tap person for Contacts first");
+ $("privateText").value="";
+ try{await updateDoc(doc(db,"privateChats",chatId),{
+  messages:arrayUnion({uid:me.uid,username:myName,photo:myPhoto,text,time:Date.now()})
+ })}catch(e){alert(e.message)}
+};
+</script></body></html>
