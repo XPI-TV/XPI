@@ -1,6 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 
-void main() => runApp(const App());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: const FirebaseOptions(
+      apiKey: 'AIzaSyBCfEpEWwQFaanqr43Qo31_Giu439AHM9k',
+      authDomain: 'xpi-live.firebaseapp.com',
+      projectId: 'xpi-live',
+      storageBucket: 'xpi-live.firebasestorage.app',
+      messagingSenderId: '648505314591',
+      appId: '1:648505314591:web:3c26d6882dfc562f2b342a',
+    ),
+  );
+  runApp(const App());
+}
 
 const black = Color(0xFF050505);
 const card = Color(0xFF151515);
